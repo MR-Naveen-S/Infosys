@@ -149,7 +149,7 @@ export default function SignupPage({ onNavigate }) {
         <div className="glass-card">
           {/* Header */}
           <div className="brand">
-            <span className="brand-infosys">Infosys</span>
+            <span className="brand-healy">HEALY SOLUTIONS</span>
             <span className="brand-dot"></span>
             <span>Security</span>
           </div>
@@ -185,7 +185,7 @@ export default function SignupPage({ onNavigate }) {
                   id="email" 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="analyst@infosys.com" 
+                  placeholder="analyst@healysolutions.com" 
                   required 
                 />
               </div>

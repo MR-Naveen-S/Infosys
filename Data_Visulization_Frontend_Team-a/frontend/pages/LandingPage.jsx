@@ -47,7 +47,7 @@ export default function LandingPage({ onNavigate }) {
             <Shield size={18} className="text-mint" />
           </div>
           <div className="nav-brand-text">
-            <span className="nav-brand-blue">INFOSYS</span>
+            <span className="nav-brand-blue">HEALY SOLUTIONS</span>
             <span className="nav-brand-white">THREAT SUITE</span>
           </div>
           <div className="nav-status-chip">
@@ -91,12 +91,12 @@ export default function LandingPage({ onNavigate }) {
           {/* Pre-title Badge */}
           <div className="hero-badge">
             <span className="hero-badge-dot" />
-            AI-Driven Cybersecurity Operations &bull; Milestones 1, 2, 3 &amp; 4 (Complete Platform)
+            AI-Driven Cybersecurity Operations &bull; Enterprise SOC Platform
           </div>
 
           {/* Headline */}
           <h1 className="hero-title">
-            <span className="infosys-blue">Infosys</span><br />
+            <span className="healy-blue">HEALY SOLUTIONS</span><br />
             Threat Detection &amp;<br />
             <span className="gradient-text">Decision System</span>
           </h1>
@@ -114,7 +114,7 @@ export default function LandingPage({ onNavigate }) {
             </div>
             <div className="cap-tag">
               <Flame size={14} />
-              <span>M3 5-Factor Risk Engine</span>
+              <span>5-Factor Risk Engine</span>
             </div>
             <div className="cap-tag">
               <GitMerge size={14} />
@@ -186,7 +186,7 @@ export default function LandingPage({ onNavigate }) {
             <div className="feature-icon-box flame">
               <Flame size={22} />
             </div>
-            <h3 className="feature-card-title">M3 Decision Layer</h3>
+            <h3 className="feature-card-title">Risk Decision Layer</h3>
             <p className="feature-card-desc">
               Multi-factor risk scoring evaluates threat severity, asset criticality, CVE exposure, and IOC intel to prioritize actions.
             </p>
@@ -231,10 +231,10 @@ export default function LandingPage({ onNavigate }) {
         <footer className="landing-footer">
           <div className="footer-left">
             <Lock size={13} className="text-muted" />
-            <span>CONFIDENTIAL &bull; INFOSYS DEFENSE OPERATIONS &bull; LEVEL 3 SOC CLEARANCE</span>
+            <span>CONFIDENTIAL &bull; HEALY SOLUTIONS DEFENSE OPERATIONS &bull; LEVEL 3 SOC CLEARANCE</span>
           </div>
           <div className="footer-right">
-            <span>ENGINEERING TEAM A &bull; MILESTONE 1, 2, 3 &amp; 4 SUITE &copy; {new Date().getFullYear()}</span>
+            <span>HEALY SOLUTIONS &bull; SECURITY OPERATIONS SUITE &copy; {new Date().getFullYear()}</span>
           </div>
         </footer>
 

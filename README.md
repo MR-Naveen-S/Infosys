@@ -1,8 +1,7 @@
 # 🛡️ Security Operations Dashboard for Threat Detection with Risk Mitigation Analytics
 
-> **Infosys Springboard Cybersecurity Internship 2026**  
-> **Team A | Lead Engineer: NAVEEN S**  
-> **Milestones Completed:** Milestone 1, Milestone 2, Milestone 3, and Milestone 4 (Full End-to-End System)
+> **HEALY SOLUTIONS — Enterprise Cybersecurity Platform**  
+> **Lead Engineer: NAVEEN S**
 
 ---
 
@@ -10,14 +9,14 @@
 
 ```
                                               ┌──────────────────────────────────────────────────────────┐
-                                              │                    MILESTONE 4                           │
+                                              │                  PRESENTATION LAYER                      │
                                               │     Interactive AI-Assisted React 19 SOC Dashboard       │
                                               └──────────────────────────┬───────────────────────────────┘
                                                                          ▲
                                                                   REST APIs (Port 5000)
                                                                          ▼
 ┌──────────────────────────────────────┐      ┌──────────────────────────────────────────────────────────┐
-│             MILESTONE 1              │      │                       MILESTONE 2                        │
+│           DATA INGESTION             │      │                   AI ANOMALY DETECTION                   │
 │ Security Data Normalization & Ingest │ ───► │ Machine Learning Anomaly Detection (Isolation Forest)   │
 │ - 1,800 Clean Security Events        │      │ - IF_v2 Unsupervised Model                               │
 │ - MITRE ATT&CK Mapping & TTPs        │      │ - Anomaly Scores & AI Confidence radial metrics          │
@@ -26,7 +25,7 @@
 └──────────────────────────────────────┘                                 │
                                                                          ▼
                                               ┌──────────────────────────────────────────────────────────┐
-                                              │                       MILESTONE 3                        │
+                                              │                RISK & MITIGATION ENGINE                  │
                                               │          5-Factor Risk Intelligence & Mitigation         │
                                               │ - Weighted Dynamic Risk Scoring Engine                   │
                                               │ - Attack Chain Correlation (Correlated breach graphs)    │
@@ -72,7 +71,7 @@ Open `http://localhost:5000` in your browser.
 ## 📂 Repository Layout
 
 ```
-Infosys/
+HEALY-SOLUTIONS-SOC/
 ├── Data_Visulization_Backend_Team-a/       # Flask Backend & ML Engine
 │   ├── backend/
 │   │   ├── app.py                         # Primary Flask Server & Static Serving
@@ -80,12 +79,12 @@ Infosys/
 │   │   ├── config.py                      # Model Configuration
 │   │   ├── routes/                        # REST API Blueprints
 │   │   │   ├── auth.py                    # Login, Signup, Session Verification
-│   │   │   ├── events.py                  # Telemetry Event Feeds (M1 + M2 + M3)
+│   │   │   ├── events.py                  # Telemetry Event Feeds
 │   │   │   ├── stats.py                   # Aggregations, 7x24 Heatmap, Node Audit
 │   │   │   ├── threats.py                 # Threat Distribution Aggregations
-│   │   │   ├── prediction_routes.py       # Isolation Forest Predictions (M2)
-│   │   │   ├── risk_routes.py             # 5-Factor Risk Calculations (M3)
-│   │   │   └── incident_routes.py         # Correlated Incidents & Chains (M3)
+│   │   │   ├── prediction_routes.py       # Isolation Forest Predictions
+│   │   │   ├── risk_routes.py             # 5-Factor Risk Calculations
+│   │   │   └── incident_routes.py         # Correlated Incidents & Chains
 │   │   ├── models/                        # Saved ML Models (isolation_forest.pkl)
 │   │   └── data/processed/                # Enriched Datasets (correlated_events.csv)
 │   ├── start_project.py                   # 1-Click Project Launcher
@@ -107,16 +106,16 @@ Infosys/
 
 ---
 
-## 📑 Milestone Coverage & Verification
+## 📑 Platform Modules & Verification
 
-| Milestone | Component | Status | Test Verification |
+| Module | Component | Status | Test Verification |
 | :--- | :--- | :--- | :--- |
-| **Milestone 1** | Data Normalization, MITRE, CVE & IOC Enrichment | **✅ Complete** | `GET /api/events`, `GET /api/stats` |
-| **Milestone 2** | Isolation Forest ML Anomaly Detection (`IF_v2`) | **✅ Complete** | `GET /api/predictions`, `POST /api/predict`, `GET /api/anomalies` |
-| **Milestone 3** | 5-Factor Risk Engine & Attack Chain Correlation | **✅ Complete** | `GET /api/v1/risk/summary`, `GET /api/v1/attack-chains`, `POST /api/v1/risk/calculate` |
-| **Milestone 4** | Full Platform Integration & Interactive SOC UI | **✅ Complete** | `test_all_endpoints.py` (22/22 Endpoints Passed) |
+| **Data Ingestion** | Data Normalization, MITRE, CVE & IOC Enrichment | **✅ Complete** | `GET /api/events`, `GET /api/stats` |
+| **ML Engine** | Isolation Forest ML Anomaly Detection (`IF_v2`) | **✅ Complete** | `GET /api/predictions`, `POST /api/predict`, `GET /api/anomalies` |
+| **Risk Intelligence** | 5-Factor Risk Engine & Attack Chain Correlation | **✅ Complete** | `GET /api/v1/risk/summary`, `GET /api/v1/attack-chains`, `POST /api/v1/risk/calculate` |
+| **SOC Dashboard** | Full Platform Integration & Interactive SOC UI | **✅ Complete** | `test_all_endpoints.py` (22/22 Endpoints Passed) |
 
 ---
 
 ## 👥 Author
-- **NAVEEN S** — Data Visualization & Cybersecurity Engineering Team
+- **NAVEEN S** — HEALY SOLUTIONS Security Engineering

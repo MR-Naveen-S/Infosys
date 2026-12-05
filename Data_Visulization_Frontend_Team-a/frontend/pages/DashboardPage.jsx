@@ -98,11 +98,6 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
   const [severityFilter, setSeverityFilter] = useState('ALL');
   const [eventTypeFilter, setEventTypeFilter] = useState('ALL');
   const [ipFilter, setIpFilter] = useState('ALL');
-
-  // Contact Us / Command Center State
-  const [teamCategoryFilter, setTeamCategoryFilter] = useState('ALL');
-  const [teamSearchQuery, setTeamSearchQuery] = useState('');
-  const [copiedMemberEmail, setCopiedMemberEmail] = useState(null);
   
   // Simulator Controls
   const [isSimulating, setIsSimulating] = useState(true);
@@ -758,7 +753,7 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
           </div>
           <div class="header">
             <div>
-              <div class="brand">INFOSYS CYBERSECURITY AI ENGINE</div>
+              <div class="brand">HEALY SOLUTIONS CYBERSECURITY AI ENGINE</div>
               <h1 class="report-title">Security Incident Diagnostic Dossier</h1>
               <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Generated on: ${dateStr}</div>
             </div>
@@ -797,7 +792,7 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
           </ol>
 
           <div class="footer">
-            <span>Infosys Threat Detection & Risk Mitigation Analytics Suite</span>
+            <span>HEALY SOLUTIONS Threat Detection & Risk Mitigation Analytics Suite</span>
             <span>Ref: ${activeEvent.id || activeEvent.event_id} &middot; Confidential SOC Report</span>
           </div>
           <script>
@@ -879,7 +874,7 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
             <div>
               <div className="d-flex align-items-center gap-2 mb-1">
                 <span className="badge bg-danger text-white rounded-pill px-2.5 py-1 font-mono fw-bold" style={{ fontSize: '11px' }}>
-                  MILESTONE 3 LAYER
+                  RISK INTELLIGENCE
                 </span>
                 <span className="text-secondary small font-mono">&bull; Security Intelligence & Threat Prioritization Engine</span>
               </div>
@@ -888,7 +883,7 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
                 <span>Security Intelligence & Threat Prioritization Matrix</span>
               </h3>
               <p className="text-secondary small m-0 mt-1" style={{ fontSize: '12.5px', maxWidth: '850px' }}>
-                Transforms Milestone 2 ML anomaly detections into actionable intelligence by fusing asset criticality, CVE vulnerability exposure, MITRE ATT&CK mappings, and IOC threat intelligence into a unified 0–100 Risk Score.
+                Transforms ML anomaly detections into actionable intelligence by fusing asset criticality, CVE vulnerability exposure, MITRE ATT&CK mappings, and IOC threat intelligence into a unified 0–100 Risk Score.
               </p>
             </div>
 
@@ -1562,7 +1557,7 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
             <div>
               <div className="d-flex align-items-center gap-2 mb-1">
                 <span className="badge bg-primary text-white rounded-pill px-2.5 py-1 font-mono small fw-bold">
-                  MILESTONE 2
+                  AI ENGINE
                 </span>
                 <span className="badge rounded-pill px-2.5 py-1 font-mono small" style={{ backgroundColor: 'rgba(59, 130, 246, 0.12)', color: '#3b82f6', border: '1px solid rgba(59, 130, 246, 0.35)' }}>
                   IF_v2 UN-SUPERVISED
@@ -2124,7 +2119,7 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
             <div className="m3-spotlight-content">
               <div className="d-flex align-items-center gap-2 flex-wrap mb-1">
                 <span className="badge bg-danger text-white font-mono fw-bold px-2 py-0.5 rounded small" style={{ fontSize: '10px', letterSpacing: '0.04em' }}>
-                  TOP THREAT TO INVESTIGATE FIRST (M3 DECISION)
+                  TOP THREAT TO INVESTIGATE FIRST
                 </span>
                 <span className="m3-spotlight-meta font-mono fw-semibold">
                   {(incidents && incidents[0]?.incident_id) || 'INC-1001'} &middot; Risk Score: {(incidents && incidents[0]?.risk_score) || 97}/100
@@ -2156,7 +2151,7 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
               className="btn m3-spotlight-btn-primary btn-sm d-flex align-items-center justify-content-center gap-1.5 px-3.5 py-2"
               style={{ cursor: 'pointer', position: 'relative', zIndex: 10 }}
             >
-              <span>Investigate Top Threat (M3)</span>
+              <span>Investigate Top Threat</span>
               <ArrowUpRight size={14} />
             </button>
             <button 
@@ -2206,7 +2201,7 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
                   </div>
                 ))}
                 <div className="d-flex align-items-center font-mono mt-2 pt-1" style={{ color: '#10b981', fontSize: '11px', opacity: 0.85 }}>
-                  <span>soc-agent@infosys-gateway:~$</span>
+                  <span>soc-agent@healy-gateway:~$</span>
                   <span className="terminal-cursor" />
                 </div>
               </div>
@@ -3046,546 +3041,6 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
     );
   };
 
-  // --- SUB-RENDER 5: CONTACT US TEAM PANEL ---
-  const renderContactUs = () => {
-    const teamMembers = [
-      { 
-        name: 'Naveen S',            
-        role: 'UI/UX Developer',       
-        tag: 'Lead Designer',
-        category: 'UI/UX',
-        email: 'naveen9819687@gmail.com',                  
-        bio: 'Designed the overall UI design system, built the auth portal, contact command center, and dark/light mode engine. Unified and integrated all modular SOC workspaces into the dashboard layout.',
-        skills: ['UI/UX Design', 'Design System', 'Light/Dark Theme', 'Auth Portal', 'Dashboard Layout'],
-        avatar: 'NS', 
-        color: '#10b981', 
-        index: 0 
-      },
-      { 
-        name: 'Priyanga C S',        
-        role: 'Frontend Developer',    
-        tag: 'Events & Filters',
-        category: 'Frontend',
-        email: 'cspriyanga26@gmail.com',                    
-        bio: 'Created the threat events logging table, dynamic search filters, and real-time incident status controls with instant status toggling and badge synchronization.',
-        skills: ['Threat Events Log', 'Real-time Filters', 'Incident Status', 'Data Grid', 'Event Search'],
-        avatar: 'PC', 
-        color: '#3b82f6', 
-        index: 1 
-      },
-      { 
-        name: 'Devendhar Reddy',     
-        role: 'Frontend Developer',    
-        tag: 'Charts & Parsing',
-        category: 'Frontend',
-        email: 'ndreddy2005@gmail.com',                     
-        bio: 'Contributed to frontend chart layouts, telemetry data parsing libraries, responsive grid structure, and interactive visualization controls.',
-        skills: ['Chart Layouts', 'Data Parsing', 'Telemetry UI', 'Responsive Grids', 'Chart Integration'],
-        avatar: 'DR', 
-        color: '#f59e0b', 
-        index: 2 
-      },
-      { 
-        name: 'Sahil Kedare',        
-        role: 'Frontend Developer',    
-        tag: 'Data Visualizations',
-        category: 'Frontend',
-        email: 'kedaresahil70@gmail.com',                   
-        bio: 'Created interactive data visualization charts: Pie chart of severity events, Bar chart of top attack types, and Timeline anomaly trend analytics chart.',
-        skills: ['Severity Pie Chart', 'Attack Bar Chart', 'Timeline Trends', 'Chart.js Engine', 'Telemetry Plots'],
-        avatar: 'SK', 
-        color: '#8b5cf6', 
-        index: 3 
-      },
-      { 
-        name: 'Vasavi',              
-        role: 'Frontend Developer',    
-        tag: 'Search & Filters',
-        category: 'Frontend',
-        email: 'vasavi.n2004@gmail.com',                    
-        bio: 'Designed and implemented interactive search controls and dynamic dropdown filter systems for the real-time analytics data visualization engine.',
-        skills: ['Interactive Search', 'Dropdown Controls', 'Filter State Sync', 'Analytics Engine', 'Multi-Param Search'],
-        avatar: 'VA', 
-        color: '#ec4899', 
-        index: 4 
-      },
-      { 
-        name: 'Vaishnavi S',         
-        role: 'Frontend Developer',    
-        tag: 'KPI Metrics',
-        category: 'Frontend',
-        email: 'vaishnavis.dev@gmail.com',                  
-        bio: 'Designed and integrated the main KPI metrics widgets (total events, critical threats, active incidents, normal traffic) on the SOC dashboard overview panel.',
-        skills: ['KPI Dashboards', 'Telemetry Widgets', 'Threat Counters', 'Real-time Stats', 'Overview Metrics'],
-        avatar: 'VS', 
-        color: '#06b6d4', 
-        index: 5 
-      },
-      { 
-        name: 'LAXMI VYSHNAVVI',     
-        role: 'Backend Developer',     
-        tag: 'Data Engineering',
-        category: 'Backend',
-        email: '324103210088.vyshnavvi@gvpcew.ac.in',       
-        bio: 'Responsible for backend data engineering, telemetry data cleaning, parsing incoming security logs, and formatting MongoDB documents for high-speed queries.',
-        skills: ['Data Pipelines', 'Log Cleaning', 'MongoDB Formatting', 'Data Engineering', 'Telemetry Ingestion'],
-        avatar: 'LV', 
-        color: '#10b981', 
-        index: 6 
-      },
-      { 
-        name: 'Prasanth Gannavarapu',
-        role: 'Backend Developer',     
-        tag: 'Database Architect',
-        category: 'Backend',
-        email: 'prasanthgannavarapu20@gmail.com',            
-        bio: 'Responsible for database architecture, establishing MongoDB Atlas connections, query performance tuning, and ensuring robust backend data handling.',
-        skills: ['MongoDB Atlas', 'Database Architecture', 'Query Optimization', 'Connection Pooling', 'Schema Design'],
-        avatar: 'PG', 
-        color: '#f97316', 
-        index: 7 
-      },
-      { 
-        name: 'Suriyakumar P',       
-        role: 'Fullstack Developer',   
-        tag: 'API & Auth',
-        category: 'Fullstack',
-        email: '953623244051@ritrjpm.ac.in',                
-        bio: 'Engineered REST API endpoints, handled authentication and session routes, and aligned frontend requests with backend server response schemas.',
-        skills: ['REST APIs', 'JWT & Auth Routes', 'Express Handlers', 'Fullstack Integration', 'Payload Validation'],
-        avatar: 'SP', 
-        color: '#a78bfa', 
-        index: 8 
-      },
-    ];
-
-    const colorToRgb = (hex) => {
-      const map = {
-        '#10b981': '16,185,129', '#3b82f6': '59,130,246',
-        '#f59e0b': '245,158,11', '#8b5cf6': '139,92,246',
-        '#ec4899': '236,72,153', '#06b6d4': '6,182,212',
-        '#f97316': '249,115,22', '#a78bfa': '167,139,250',
-      };
-      return map[hex] || '16,185,129';
-    };
-
-    const handleCopyEmail = (email) => {
-      navigator.clipboard.writeText(email);
-      setCopiedMemberEmail(email);
-      triggerToast(`Copied ${email} to clipboard!`, 'success');
-      setTimeout(() => {
-        setCopiedMemberEmail((prev) => (prev === email ? null : prev));
-      }, 2500);
-    };
-
-    const filteredMembers = teamMembers.filter((m) => {
-      const matchesCategory = 
-        teamCategoryFilter === 'ALL' || 
-        m.category === teamCategoryFilter ||
-        (teamCategoryFilter === 'Frontend' && (m.category === 'Frontend' || m.category === 'UI/UX'));
-      
-      const q = teamSearchQuery.toLowerCase().trim();
-      const matchesQuery = 
-        !q ||
-        m.name.toLowerCase().includes(q) ||
-        m.role.toLowerCase().includes(q) ||
-        m.tag.toLowerCase().includes(q) ||
-        m.email.toLowerCase().includes(q) ||
-        m.skills.some((s) => s.toLowerCase().includes(q));
-
-      return matchesCategory && matchesQuery;
-    });
-
-    return (
-      <div className="command-center-container">
-        {/* HERO COMMAND BANNER */}
-        <div className="cc-hero-banner">
-          <div className="cc-hero-grid-bg" />
-          <div className="cc-hero-glow-1" />
-          <div className="cc-hero-glow-2" />
-          <div className="cc-hero-content">
-            <div className="cc-badge-row">
-              <div className="cc-hero-badge">
-                <span className="cc-hero-badge-dot" />
-                Team — A &nbsp;·&nbsp; Infosys Internship 2026
-              </div>
-              <div className="cc-live-tag">
-                <Sparkles size={12} className="text-warning" />
-                <span>Sprint M2 Verified</span>
-              </div>
-            </div>
-
-            <h1 className="cc-hero-title">
-              Project Command <span className="cc-title-gradient">Center</span>
-            </h1>
-
-            <p className="cc-hero-subtitle">
-              Meet the 9 developer operations engineers powering the <strong className="cc-hero-highlight">Infosys Threat Detection Suite</strong> — architecting real-time telemetry, advanced AI anomaly analytics, and responsive cybersecurity dashboards.
-            </p>
-
-            <div className="cc-quick-stats-pills">
-              <span className="cc-quick-stat-pill">
-                <Users size={13} style={{ color: '#34d399' }} />
-                <span>9 Fullstack & SOC Engineers</span>
-              </span>
-              <span className="cc-quick-stat-pill">
-                <ShieldCheck size={13} style={{ color: '#38bdf8' }} />
-                <span>100% Component Coverage</span>
-              </span>
-              <span className="cc-quick-stat-pill">
-                <Server size={13} style={{ color: '#fbbf24' }} />
-                <span>Express & MongoDB Pipeline</span>
-              </span>
-              <span className="cc-quick-stat-pill">
-                <Zap size={13} style={{ color: '#c084fc' }} />
-                <span>Dual Theme Architecture</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* HIGH-TECH KPI METRICS STRIP */}
-        <div className="cc-kpi-grid">
-          <div className="cc-kpi-card">
-            <div className="cc-kpi-card-header">
-              <span className="cc-kpi-title">Team Composition</span>
-              <div className="cc-kpi-icon-wrap" style={{ background: 'rgba(16, 185, 129, 0.12)', color: '#10b981' }}>
-                <Users size={20} />
-              </div>
-            </div>
-            <div className="cc-kpi-value-row">
-              <span className="cc-kpi-val" style={{ color: '#10b981' }}>9</span>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)' }}>Engineers</span>
-            </div>
-            <div className="cc-kpi-subtext">Unified agile dev squad</div>
-            <div className="cc-kpi-badge" style={{ background: 'rgba(16, 185, 129, 0.08)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
-              6 Frontend · 2 Backend · 1 Fullstack
-            </div>
-          </div>
-
-          <div className="cc-kpi-card">
-            <div className="cc-kpi-card-header">
-              <span className="cc-kpi-title">Current Sprint</span>
-              <div className="cc-kpi-icon-wrap" style={{ background: 'rgba(16, 185, 129, 0.12)', color: '#10b981' }}>
-                <CheckCircle2 size={20} />
-              </div>
-            </div>
-            <div className="cc-kpi-value-row">
-              <span className="cc-kpi-val" style={{ color: '#10b981' }}>M4</span>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)' }}>Sprint Complete</span>
-            </div>
-            <div className="cc-kpi-subtext">Full Platform Integration</div>
-            <div className="cc-kpi-badge" style={{ background: 'rgba(16, 185, 129, 0.08)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
-              Milestones 1, 2, 3 &amp; 4 Verified (100% Complete)
-            </div>
-          </div>
-
-          <div className="cc-kpi-card">
-            <div className="cc-kpi-card-header">
-              <span className="cc-kpi-title">Frontend Coverage</span>
-              <div className="cc-kpi-icon-wrap" style={{ background: 'rgba(245, 158, 11, 0.12)', color: '#f59e0b' }}>
-                <Cpu size={20} />
-              </div>
-            </div>
-            <div className="cc-kpi-value-row">
-              <span className="cc-kpi-val" style={{ color: '#f59e0b' }}>100%</span>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)' }}>Integrated</span>
-            </div>
-            <div className="cc-kpi-subtext">7 Workspaces & Analytics</div>
-            <div className="cc-kpi-badge" style={{ background: 'rgba(245, 158, 11, 0.08)', color: '#f59e0b', border: '1px solid rgba(245, 158, 11, 0.2)' }}>
-              Responsive & Theme Synced
-            </div>
-          </div>
-
-          <div className="cc-kpi-card">
-            <div className="cc-kpi-card-header">
-              <span className="cc-kpi-title">Data Pipeline</span>
-              <div className="cc-kpi-icon-wrap" style={{ background: 'rgba(139, 92, 246, 0.12)', color: '#8b5cf6' }}>
-                <Activity size={20} />
-              </div>
-            </div>
-            <div className="cc-kpi-value-row">
-              <span className="cc-kpi-val" style={{ color: '#8b5cf6' }}>24/7</span>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)' }}>Live Telemetry</span>
-            </div>
-            <div className="cc-kpi-subtext">MongoDB REST Ingestion</div>
-            <div className="cc-kpi-badge" style={{ background: 'rgba(139, 92, 246, 0.08)', color: '#8b5cf6', border: '1px solid rgba(139, 92, 246, 0.2)' }}>
-              AI Anomaly Detection
-            </div>
-          </div>
-        </div>
-
-        {/* INTERACTIVE FILTERS & SEARCH TOOLBAR */}
-        <div className="cc-toolbar">
-          <div className="cc-filters-group">
-            <button 
-              className={`cc-filter-pill ${teamCategoryFilter === 'ALL' ? 'active' : ''}`}
-              onClick={() => setTeamCategoryFilter('ALL')}
-            >
-              <Users size={13} />
-              <span>All Members ({teamMembers.length})</span>
-            </button>
-            <button 
-              className={`cc-filter-pill ${teamCategoryFilter === 'UI/UX' ? 'active' : ''}`}
-              onClick={() => setTeamCategoryFilter('UI/UX')}
-            >
-              <Sparkles size={13} />
-              <span>UI/UX & Design (1)</span>
-            </button>
-            <button 
-              className={`cc-filter-pill ${teamCategoryFilter === 'Frontend' ? 'active' : ''}`}
-              onClick={() => setTeamCategoryFilter('Frontend')}
-            >
-              <Code2 size={13} />
-              <span>Frontend Core (6)</span>
-            </button>
-            <button 
-              className={`cc-filter-pill ${teamCategoryFilter === 'Backend' ? 'active' : ''}`}
-              onClick={() => setTeamCategoryFilter('Backend')}
-            >
-              <Database size={13} />
-              <span>Backend & DB (2)</span>
-            </button>
-            <button 
-              className={`cc-filter-pill ${teamCategoryFilter === 'Fullstack' ? 'active' : ''}`}
-              onClick={() => setTeamCategoryFilter('Fullstack')}
-            >
-              <Layers size={13} />
-              <span>Fullstack (1)</span>
-            </button>
-          </div>
-
-          <div className="cc-search-box">
-            <Search size={15} style={{ color: 'var(--text-muted)' }} />
-            <input 
-              type="text" 
-              placeholder="Search by name, role, tag, or skill..." 
-              value={teamSearchQuery}
-              onChange={(e) => setTeamSearchQuery(e.target.value)}
-            />
-            {teamSearchQuery && (
-              <button 
-                onClick={() => setTeamSearchQuery('')}
-                style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 0, fontSize: '11px', fontWeight: 700 }}
-              >
-                ✕
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* TEAM MEMBER CARDS GRID */}
-        {filteredMembers.length === 0 ? (
-          <div className="card-view p-5 text-center">
-            <UserCheck size={36} className="text-secondary mb-2" />
-            <h5 style={{ color: 'var(--text-primary)' }}>No team members match "{teamSearchQuery}"</h5>
-            <p className="text-secondary small">Try clearing your search query or selecting "All Members".</p>
-            <button 
-              className="btn btn-sm btn-outline-success mt-2" 
-              onClick={() => { setTeamCategoryFilter('ALL'); setTeamSearchQuery(''); }}
-            >
-              Reset Filters
-            </button>
-          </div>
-        ) : (
-          <div className="cc-team-grid">
-            {filteredMembers.map((m) => {
-              const rgb = colorToRgb(m.color);
-              const isCopied = copiedMemberEmail === m.email;
-
-              return (
-                <div 
-                  key={m.email} 
-                  className="cc-member-card"
-                  style={{
-                    '--card-accent-border': `rgba(${rgb}, 0.35)`,
-                    '--card-accent-glow': `rgba(${rgb}, 0.15)`,
-                    '--card-accent-subtle': `rgba(${rgb}, 0.12)`,
-                    '--card-accent-gradient': `linear-gradient(90deg, ${m.color}, #38bdf8)`,
-                  }}
-                >
-                  <div className="cc-card-top-accent" />
-                  <div className="cc-card-glow-mesh" />
-
-                  {/* Header info */}
-                  <div className="cc-card-header">
-                    <div 
-                      className="cc-avatar"
-                      style={{
-                        background: `linear-gradient(135deg, rgba(${rgb}, 0.22) 0%, rgba(${rgb}, 0.08) 100%)`,
-                        borderColor: `rgba(${rgb}, 0.35)`,
-                        color: m.color,
-                        boxShadow: `0 4px 14px rgba(${rgb}, 0.2)`
-                      }}
-                    >
-                      {m.avatar}
-                    </div>
-
-                    <div className="cc-member-headings">
-                      <div className="cc-name-row">
-                        <h4 className="cc-member-name">{m.name}</h4>
-                        <span 
-                          className="cc-role-badge"
-                          style={{
-                            background: `rgba(${rgb}, 0.12)`,
-                            color: m.color,
-                            borderColor: `rgba(${rgb}, 0.3)`
-                          }}
-                        >
-                          {m.tag}
-                        </span>
-                      </div>
-                      <div className="cc-member-role-title">
-                        {m.role}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Bio */}
-                  <p className="cc-member-bio">{m.bio}</p>
-
-                  {/* Contribution chips */}
-                  <div className="cc-skills-row">
-                    {m.skills.map((skill, idx) => (
-                      <span key={idx} className="cc-skill-chip">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Action buttons */}
-                  <div className="cc-card-actions">
-                    <a 
-                      href={`mailto:${m.email}`} 
-                      className="cc-email-link"
-                      title={`Send email to ${m.name}`}
-                    >
-                      <Mail size={13} style={{ color: m.color, flexShrink: 0 }} />
-                      <span className="cc-email-text">{m.email}</span>
-                      <ExternalLink size={11} style={{ marginLeft: 'auto', opacity: 0.5, flexShrink: 0 }} />
-                    </a>
-
-                    <button 
-                      type="button"
-                      className={`cc-copy-btn ${isCopied ? 'copied' : ''}`}
-                      onClick={() => handleCopyEmail(m.email)}
-                      title={isCopied ? 'Copied!' : 'Copy email address'}
-                    >
-                      {isCopied ? <Check size={14} /> : <Copy size={14} />}
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {/* PROJECT ARCHITECTURE & MILESTONE ROADMAP */}
-        <div className="cc-architecture-panel">
-          <div className="cc-arch-header">
-            <div>
-              <h3 className="cc-arch-title d-flex align-items-center gap-2">
-                <GitBranch size={20} className="text-success" />
-                <span>Project Architecture & Milestone Roadmap</span>
-              </h3>
-              <p className="cc-arch-subtitle">
-                Sprint progression, technical stack ecosystem, and engineering milestones delivered for Infosys Internship 2026.
-              </p>
-            </div>
-            <div className="d-flex align-items-center gap-2">
-              <span className="badge bg-success text-white border border-success px-3 py-1.5 rounded-pill small fw-semibold">
-                Milestones 1, 2, 3 &amp; 4 Verified · 100% Complete
-              </span>
-            </div>
-          </div>
-
-          <div className="cc-roadmap-track" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
-            <div className="cc-milestone-card">
-              <div className="cc-milestone-top">
-                <span className="cc-milestone-tag" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981' }}>
-                  MILESTONE 1
-                </span>
-                <CheckCircle2 size={16} style={{ color: '#10b981' }} />
-              </div>
-              <h5 className="cc-milestone-name">Data Normalization &amp; Ingest</h5>
-              <p className="cc-milestone-desc">
-                1,800 telemetry events, MITRE ATT&amp;CK taxonomy, CVE/CVSS vulnerability mapping, and IOC threat feeds.
-              </p>
-            </div>
-
-            <div className="cc-milestone-card">
-              <div className="cc-milestone-top">
-                <span className="cc-milestone-tag" style={{ background: 'rgba(59, 130, 246, 0.15)', color: '#3b82f6' }}>
-                  MILESTONE 2
-                </span>
-                <CheckCircle2 size={16} style={{ color: '#3b82f6' }} />
-              </div>
-              <h5 className="cc-milestone-name">ML Anomaly Detection (IF_v2)</h5>
-              <p className="cc-milestone-desc">
-                Isolation Forest outlier detection, continuous anomaly decision scores, explainable AI attribution, and confidence radial gauges.
-              </p>
-            </div>
-
-            <div className="cc-milestone-card">
-              <div className="cc-milestone-top">
-                <span className="cc-milestone-tag" style={{ background: 'rgba(139, 92, 246, 0.15)', color: '#8b5cf6' }}>
-                  MILESTONE 3
-                </span>
-                <CheckCircle2 size={16} style={{ color: '#8b5cf6' }} />
-              </div>
-              <h5 className="cc-milestone-name">5-Factor Risk &amp; Attack Chains</h5>
-              <p className="cc-milestone-desc">
-                Dynamic 0–100 risk scoring engine, multi-stage breach correlation (Initial Access $\rightarrow$ Impact), and response playbooks.
-              </p>
-            </div>
-
-            <div className="cc-milestone-card active-sprint" style={{ borderColor: 'var(--accent-mint)' }}>
-              <div className="cc-milestone-top">
-                <span className="cc-milestone-tag" style={{ background: 'rgba(16, 185, 129, 0.2)', color: '#10b981' }}>
-                  MILESTONE 4 (INTEGRATED)
-                </span>
-                <span className="badge bg-success text-white px-2 py-0.5" style={{ fontSize: '10px' }}>Production</span>
-              </div>
-              <h5 className="cc-milestone-name">Full-Stack SOC Platform</h5>
-              <p className="cc-milestone-desc">
-                Complete REST API integration, real-time 7x24 heatmap, live terminal, incident state management, and 1-click launcher.
-              </p>
-            </div>
-          </div>
-
-          <div className="cc-tech-stack-section">
-            <div className="cc-tech-title">Technology Stack & Dependencies</div>
-            <div className="cc-tech-chips-wrapper">
-              <span className="cc-tech-badge"><Code2 size={14} className="text-primary" /> React 19</span>
-              <span className="cc-tech-badge"><Zap size={14} className="text-warning" /> Vite 6.2</span>
-              <span className="cc-tech-badge"><Server size={14} className="text-success" /> Node.js & Express 4</span>
-              <span className="cc-tech-badge"><Database size={14} className="text-info" /> MongoDB Atlas</span>
-              <span className="cc-tech-badge"><Activity size={14} className="text-danger" /> Chart.js 4</span>
-              <span className="cc-tech-badge"><Shield size={14} className="text-success" /> Lucide Vector Icons</span>
-              <span className="cc-tech-badge"><Sliders size={14} className="text-primary" /> CSS3 Design Tokens</span>
-              <span className="cc-tech-badge"><Globe size={14} className="text-info" /> REST Telemetry API</span>
-            </div>
-          </div>
-        </div>
-
-        {/* FOOTER BANNER */}
-        <div className="cc-footer-banner">
-          <div>
-            <div className="cc-footer-title">Infosys Threat Detection Suite — Engineering Team A</div>
-            <div className="cc-footer-sub">Internship Project &nbsp;·&nbsp; August–September 2026 &nbsp;·&nbsp; Full Stack Telemetry & Cyber Analytics Platform</div>
-          </div>
-          <div className="d-flex align-items-center gap-2">
-            <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#10b981', boxShadow: '0 0 10px #10b981', display: 'inline-block', animation: 'glowPulse 2s ease-in-out infinite' }} />
-            <span style={{ fontSize: '11.5px', color: '#10b981', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              System Operational &middot; M1, M2, M3 &amp; M4 Integrated (100% Complete)
-            </span>
-          </div>
-        </div>
-      </div>
-    );
-  };
-
-
   // --- SUB-RENDER 5: GLOBAL SETTINGS PANEL ---
   const renderSettings = () => {
     return (
@@ -3913,7 +3368,7 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
               <div className="d-flex justify-content-between align-items-center mb-3 pb-2 flex-wrap gap-2" style={{ borderBottom: '1px solid var(--border-color)' }}>
                 <h5 className="m-0 d-flex align-items-center gap-2" style={{ color: 'var(--text-primary)', fontSize: '15px' }}>
                   <Flame size={17} className="text-danger" />
-                  <span>Milestone 3 Risk Scoring Engine Weights Configuration</span>
+                  <span>Risk Scoring Engine Weights Configuration</span>
                 </h5>
                 <button 
                   onClick={() => {
@@ -4083,7 +3538,7 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
         <div className="sidebar-brand">
           <span className="brand-logo"></span>
           <h1 className="brand-name">
-            <span className="brand-infosys">Infosys</span> Security
+            <span className="brand-healy">HEALY SOLUTIONS</span> Security
           </h1>
         </div>
 
@@ -4098,14 +3553,12 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
             <a href="#risk" onClick={(e) => e.preventDefault()}>
               <Flame size={18} className="text-danger" />
               <span>Risk Intelligence</span>
-              <span className="badge bg-danger text-white rounded-pill px-1.5 py-0.5" style={{ fontSize: '9px', marginLeft: 'auto' }}>M3</span>
             </a>
           </li>
           <li className={`menu-item ${activePanel === 'ML Anomalies' ? 'active' : ''}`} onClick={() => { setActivePanel('ML Anomalies'); setInvestigatingEventId(null); setInvestigatingIncidentId(null); }}>
             <a href="#ml-anomalies" onClick={(e) => e.preventDefault()}>
               <Cpu size={18} className="text-primary" />
               <span>ML Anomalies</span>
-              <span className="badge bg-primary text-white rounded-pill px-1.5 py-0.5" style={{ fontSize: '9px', marginLeft: 'auto' }}>M2</span>
             </a>
           </li>
           <li className={`menu-item ${activePanel === 'Security Events' ? 'active' : ''}`} onClick={() => { setActivePanel('Security Events'); setInvestigatingEventId(null); setInvestigatingIncidentId(null); }}>
@@ -4136,12 +3589,6 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
             <a href="#analytics" onClick={(e) => e.preventDefault()}>
               <Activity size={18} />
               <span>Analytics</span>
-            </a>
-          </li>
-          <li className={`menu-item ${activePanel === 'Contact Us' ? 'active' : ''}`} onClick={() => { setActivePanel('Contact Us'); setInvestigatingEventId(null); setInvestigatingIncidentId(null); }}>
-            <a href="#contact" onClick={(e) => e.preventDefault()}>
-              <UserCheck size={18} />
-              <span>Contact Us</span>
             </a>
           </li>
           <li className={`menu-item ${activePanel === 'Settings' ? 'active' : ''}`} onClick={() => { setActivePanel('Settings'); setInvestigatingEventId(null); setInvestigatingIncidentId(null); }}>
@@ -4221,14 +3668,13 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
                 {activePanel === 'Risk Intelligence' && <Flame size={22} className="text-danger" />}
                 {activePanel === 'ML Anomalies' && <Cpu size={22} className="text-primary" />}
                 {activePanel === 'Overview' && 'Cyber Threat Center'}
-                {activePanel === 'Risk Intelligence' && 'Security Intelligence & Threat Prioritization (M3)'}
+                {activePanel === 'Risk Intelligence' && 'Security Intelligence & Threat Prioritization'}
                 {activePanel === 'ML Anomalies' && 'Machine Learning Anomaly Detection (IF_v2)'}
                 {activePanel === 'Security Events' && 'Security Events Log'}
                 {activePanel === 'Threat Intelligence' && 'Threat Intelligence'}
                 {activePanel === 'Event Investigation' && 'Event Investigation'}
                 {activePanel === 'Vulnerabilities' && 'Vulnerabilities'}
                 {activePanel === 'Analytics' && 'Interactive Engine Analytics'}
-                {activePanel === 'Contact Us' && 'Project Command Center'}
                 {activePanel === 'Settings' && 'Operational & User Settings'}
               </h2>
               <p style={{ margin: 0 }} className="small">
@@ -4240,7 +3686,6 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
                 {activePanel === 'Event Investigation' && 'Real-time threat telemetry and security risk analytics monitoring'}
                 {activePanel === 'Vulnerabilities' && 'Network port audit and risk analysis metrics'}
                 {activePanel === 'Analytics' && 'Visual charting of attack trends'}
-                {activePanel === 'Contact Us' && 'Meet the developer operations team behind the Infosys Threat Detection Suite'}
                 {activePanel === 'Settings' && 'Configure profiles, themes, and thresholds'}
               </p>
             </div>
@@ -4337,7 +3782,6 @@ export default function DashboardPage({ onNavigate, theme = 'dark', toggleTheme 
             {activePanel === 'Security Events' && renderIncidents()}
             {activePanel === 'Threat Intelligence' && renderThreatMap()}
             {activePanel === 'Vulnerabilities' && renderShieldScans()}
-            {activePanel === 'Contact Us' && renderContactUs()}
             {activePanel === 'Settings' && renderSettings()}
             {activePanel === 'Analytics' && (
               <>

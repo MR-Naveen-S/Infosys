@@ -30,7 +30,7 @@ export function AuthProvider({ children }) {
       const data = await apiLogin(identity, password);
       const userData = {
         username: data.username || identity,
-        email: data.email || (identity.includes('@') ? identity : `${identity}@infosys.com`),
+        email: data.email || (identity.includes('@') ? identity : `${identity}@healysolutions.com`),
         role: data.role || (identity.toLowerCase() === 'admin' ? 'Administrator' : 'SOC Analyst'),
         loginTime: new Date().toISOString()
       };

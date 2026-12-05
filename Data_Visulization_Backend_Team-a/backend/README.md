@@ -1,10 +1,10 @@
 # 🛡️ Security Operations Dashboard for Threat Detection with Risk Mitigation Analytics — Backend
 
-**Milestones 1, 2, 3 & 4 (Complete) | Team A | Full-Stack Integration**
+**HEALY SOLUTIONS | Full-Stack Security Operations Platform**
 
 A Flask-based backend for real-time security threat detection and risk intelligence using Machine Learning (Isolation Forest `IF_v2`).
 Connects to MongoDB (`Security_db`) with high-fidelity CSV fallback and exposes REST APIs for the Security Operations Dashboard.
-Implements the full end-to-end pipeline: **Security Data (M1) → ML Anomaly Detection (M2) → 5-Factor Risk Engine & Correlation (M3) → REST APIs & Dashboard (M4)**.
+Implements the full end-to-end pipeline: **Security Data Ingestion → ML Anomaly Detection → 5-Factor Risk Engine & Correlation → REST APIs & Dashboard**.
 
 ---
 
@@ -16,7 +16,6 @@ backend/
 ├── db.py                           # MongoDB connection & helpers
 ├── config.py                       # Central config (MODEL_VERSION etc.)
 ├── requirements.txt                # Python dependencies
-├── feature_selection.md            # M2 Task 1 — Feature documentation
 ├── upload_to_mongo.py              # Utility: upload CSV to MongoDB
 │
 ├── routes/

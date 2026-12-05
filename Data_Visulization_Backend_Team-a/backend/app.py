@@ -96,13 +96,14 @@ app.register_blueprint(incident_bp,  url_prefix="/api", name="incident_api")
 def api_health():
     conn = get_connection_info()
     return {
-        "Project":    "Security Operations Dashboard for Threat Detection with Risk Mitigation Analytics",
+        "Project":      "Security Operations Dashboard for Threat Detection with Risk Mitigation Analytics",
+        "Organization": "HEALY SOLUTIONS",
         "Backend":    "Running",
         "Version":    "3.0",
         "Database":   conn["database"],
         "Connection": conn["source"],
         "Connected":  conn["connected"],
-        "Milestone_1_2_Endpoints": [
+        "Core_Telemetry_ML_Endpoints": [
             "GET  /api/events",
             "GET  /api/events?severity=Critical",
             "GET  /api/events?event_type=Brute Force",
@@ -118,7 +119,7 @@ def api_health():
             "POST /api/login",
             "POST /api/signup"
         ],
-        "Milestone_3_Endpoints": [
+        "Risk_Incident_Endpoints": [
             "GET  /api/v1/risk/summary",
             "GET  /api/v1/risk/high",
             "GET  /api/v1/risk/high?risk_class=Critical",
@@ -152,7 +153,8 @@ def serve(path):
         # Fallback when frontend dist not built yet
         conn = get_connection_info()
         return {
-            "Project":    "Security Operations Dashboard for Threat Detection with Risk Mitigation Analytics",
+            "Project":      "Security Operations Dashboard for Threat Detection with Risk Mitigation Analytics",
+        "Organization": "HEALY SOLUTIONS",
             "Backend":    "Running",
             "Version":    "1.0",
             "Database":   conn["database"],

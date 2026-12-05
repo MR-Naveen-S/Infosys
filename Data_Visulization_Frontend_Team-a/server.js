@@ -234,7 +234,7 @@ function initDatabase() {
 
   // 2. Users Database
   if (!fs.existsSync(USERS_FILE)) {
-    const defaultUsers = [{ username: 'Admin Operator', email: 'admin@infosys.com', password: 'admin123' }];
+    const defaultUsers = [{ username: 'Admin Operator', email: 'admin@healysolutions.com', password: 'admin123' }];
     fs.writeFileSync(USERS_FILE, JSON.stringify(defaultUsers, null, 2));
     console.log('[DB] Initialized users.json with default admin.');
   }
@@ -1193,7 +1193,7 @@ app.post('/api/login', (req, res) => {
     (identity.trim().toLowerCase() === 'admin' && password === 'admin123');
 
   if (foundUser || isAdminDefault) {
-    const user = foundUser || { username: 'Admin Operator', email: 'admin@infosys.com' };
+    const user = foundUser || { username: 'Admin Operator', email: 'admin@healysolutions.com' };
     return res.status(200).json({
       username: user.username,
       email: user.email

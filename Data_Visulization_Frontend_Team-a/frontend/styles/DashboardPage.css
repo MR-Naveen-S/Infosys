@@ -1,4 +1,4 @@
-/* Dashboard Layout & Page Styles matching Test-Frontend/dashboard.html */
+/* Dashboard Layout & Page Styles */
 /* Design System: Consistent with Landing/Auth Pages */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
@@ -111,7 +111,7 @@
     text-transform: uppercase;
 }
 
-.dashboard-body .brand-infosys {
+.dashboard-body .brand-healy {
     color: var(--accent-blue);
 }
 
@@ -2609,7 +2609,7 @@ input[type="range"].accent-success {
     color: #0f172a !important;
 }
 
-.light-theme .brand-infosys {
+.light-theme .brand-healy {
     color: #0284c7 !important;
 }
 

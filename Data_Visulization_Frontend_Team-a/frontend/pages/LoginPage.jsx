@@ -83,7 +83,7 @@ export default function LoginPage({ onNavigate }) {
         (identity.trim().toLowerCase() === 'admin' && password === 'admin123');
 
       if (foundUser || isAdminDefault) {
-        const activeUser = foundUser || { username: 'Admin Operator', email: 'admin@infosys.com' };
+        const activeUser = foundUser || { username: 'Admin Operator', email: 'admin@healysolutions.com' };
         triggerToast('Authentication successful (Local Session)!', 'success');
         
         const sessionData = {
@@ -135,7 +135,7 @@ export default function LoginPage({ onNavigate }) {
         <div className="glass-card">
           {/* Header */}
           <div className="brand">
-            <span className="brand-infosys">Infosys</span>
+            <span className="brand-healy">HEALY SOLUTIONS</span>
             <span className="brand-dot"></span>
             <span>Security</span>
           </div>
@@ -156,7 +156,7 @@ export default function LoginPage({ onNavigate }) {
                   id="identity" 
                   value={identity}
                   onChange={(e) => setIdentity(e.target.value)}
-                  placeholder="analyst@infosys.com or username" 
+                  placeholder="analyst@healysolutions.com or username" 
                   required 
                 />
               </div>

@@ -187,7 +187,7 @@ export default function IncidentDetails({
         <body>
           <div class="header">
             <div>
-              <div style="font-size: 14px; font-weight: bold; color: #0d9488;">INFOSYS THREAT INTELLIGENCE & DECISION LAYER</div>
+              <div style="font-size: 14px; font-weight: bold; color: #0d9488;">HEALY SOLUTIONS THREAT INTELLIGENCE & DECISION LAYER</div>
               <h1 style="margin: 4px 0 0 0; font-size: 22px;">Incident Prioritization Dossier</h1>
             </div>
             <div style="text-align: right;">
@@ -217,7 +217,7 @@ export default function IncidentDetails({
           </ul>
 
           <div style="margin-top: 40px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 12px; text-align: center;">
-            Generated from Infosys Security Operations Decision Layer on ${new Date().toLocaleString()}.
+            Generated from HEALY SOLUTIONS Security Operations Decision Layer on ${new Date().toLocaleString()}.
           </div>
           <script>window.onload = function() { window.print(); }</script>
         </body>
@@ -1034,7 +1034,7 @@ export default function IncidentDetails({
           <div className="d-flex justify-content-between align-items-center mb-3">
             <h5 className="fw-bold m-0 d-flex align-items-center gap-2" style={{ color: 'var(--text-primary)', fontSize: '15px' }}>
               <Layers size={17} className="text-info" />
-              <span>Correlated Milestone 2 Telemetry Events ({localIncident.correlated_events.length})</span>
+              <span>Correlated Telemetry Events ({localIncident.correlated_events.length})</span>
             </h5>
             <span className="text-secondary small font-mono">Underlying ML Ingestion Stream</span>
           </div>
@@ -1078,7 +1078,7 @@ export default function IncidentDetails({
                         className="btn btn-sm btn-outline-success py-0 px-2"
                         style={{ fontSize: '11px', borderRadius: '4px', cursor: 'pointer' }}
                       >
-                        Inspect M2
+                        Inspect Event
                       </button>
                     </td>
                   </tr>

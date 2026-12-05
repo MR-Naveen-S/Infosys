@@ -109,8 +109,26 @@ export function Milestone3RiskCharts({ incidents = [], theme = 'dark' }) {
     if (riskTrendRef.current) {
       if (riskTrendInst.current) riskTrendInst.current.destroy();
 
-      const timeLabels = ['01:10', '01:25', '01:40', '02:00', '02:20', '02:45', '03:15', '03:30'];
-      const riskTrendPoints = [65, 82, 97, 88, 94, 76, 52, 89];
+      // Compute trend across incidents ordered by incident_id into up to 8 buckets
+      const sorted = [...incidents].sort((a, b) =>
+        String(a.incident_id || '').localeCompare(String(b.incident_id || ''))
+      );
+      const bucketCount = Math.min(8, Math.max(1, sorted.length));
+      const bucketSize = Math.ceil(sorted.length / bucketCount);
+      const timeLabels = [];
+      const riskTrendPoints = [];
+
+      if (sorted.length === 0) {
+        timeLabels.push('No Data');
+        riskTrendPoints.push(0);
+      } else {
+        for (let i = 0; i < sorted.length; i += bucketSize) {
+          const slice = sorted.slice(i, i + bucketSize);
+          const avg = slice.reduce((acc, item) => acc + Number(item.risk_score ?? 0), 0) / slice.length;
+          timeLabels.push(slice[0].incident_id || `#${i + 1}`);
+          riskTrendPoints.push(Number(avg.toFixed(1)));
+        }
+      }
 
       const ctx = riskTrendRef.current.getContext('2d');
       const grad = ctx.createLinearGradient(0, 0, 0, 200);
@@ -177,10 +195,29 @@ export function Milestone3RiskCharts({ incidents = [], theme = 'dark' }) {
     if (vectorBarRef.current) {
       if (vectorBarInst.current) vectorBarInst.current.destroy();
 
-      const vectors = ['Ransomware', 'Zero-Day', 'Phishing Exfil', 'SQL Injection', 'DDoS', 'Brute Force'];
-      const riskScores = [97, 94, 89, 78, 72, 55];
+      // Aggregate average risk score by threat_type from live incidents
+      const vectorMap = new Map();
+      incidents.forEach(inc => {
+        const key = inc.threat_type || 'Unknown';
+        const entry = vectorMap.get(key) || { sum: 0, count: 0 };
+        entry.sum += Number(inc.risk_score ?? 0);
+        entry.count += 1;
+        vectorMap.set(key, entry);
+      });
 
-      const barColors = ['#ef4444', '#ef4444', '#f59e0b', '#f59e0b', '#3b82f6', '#10b981'];
+      const topVectors = Array.from(vectorMap.entries())
+        .map(([label, { sum, count }]) => ({
+          label,
+          avg: Number((sum / count).toFixed(1))
+        }))
+        .sort((a, b) => b.avg - a.avg)
+        .slice(0, 6);
+
+      const vectors = topVectors.length > 0 ? topVectors.map(v => v.label) : ['No Data'];
+      const riskScores = topVectors.length > 0 ? topVectors.map(v => v.avg) : [0];
+      const barColors = riskScores.map(score =>
+        score >= 81 ? '#ef4444' : score >= 61 ? '#f59e0b' : score >= 41 ? '#3b82f6' : '#10b981'
+      );
 
       vectorBarInst.current = new Chart(vectorBarRef.current, {
         type: 'bar',
@@ -251,7 +288,7 @@ export function Milestone3RiskCharts({ incidents = [], theme = 'dark' }) {
               <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>Tracks campaign escalation (0-100 Risk Score)</span>
             </div>
             <span className="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-0.5 rounded font-mono xsmall fw-bold">
-              AVG RISK: 76
+              AVG RISK: {incidents.length > 0 ? (incidents.reduce((s, i) => s + Number(i.risk_score ?? 0), 0) / incidents.length).toFixed(1) : '0.0'}
             </span>
           </div>
           <div className="chart-container" style={{ height: '220px' }}>
@@ -336,18 +373,17 @@ export default function DashboardCharts({
     const donutBorderColor = isLight ? '#ffffff' : '#0a0f12';
 
     // 1. Calculate Event Trend (Detected Anomalies over Time)
+    const parseHour = (timeStr) => {
+      if (!timeStr || typeof timeStr !== 'string') return NaN;
+      if (timeStr.includes('T')) return parseInt(timeStr.split('T')[1].split(':')[0], 10);
+      if (timeStr.includes(' ')) return parseInt(timeStr.split(' ')[1].split(':')[0], 10);
+      return parseInt(timeStr.split(':')[0], 10);
+    };
+
     let hoursList = [];
     events.forEach(e => {
-      if (e.time && typeof e.time === 'string') {
-        let hr = NaN;
-        if (e.time.includes('T')) {
-          const timePart = e.time.split('T')[1];
-          hr = parseInt(timePart.split(':')[0], 10);
-        } else {
-          hr = parseInt(e.time.split(':')[0], 10);
-        }
-        if (!isNaN(hr)) hoursList.push(hr);
-      }
+      const hr = parseHour(e.time);
+      if (!isNaN(hr)) hoursList.push(hr);
     });
 
     let minHr = hoursList.length > 0 ? Math.min(...hoursList) : 0;
@@ -366,17 +402,8 @@ export default function DashboardCharts({
       trendLabels.push(labelStr);
 
       const count = events.filter(e => {
-        if (e.time && typeof e.time === 'string') {
-          let hr = NaN;
-          if (e.time.includes('T')) {
-            const timePart = e.time.split('T')[1];
-            hr = parseInt(timePart.split(':')[0], 10);
-          } else {
-            hr = parseInt(e.time.split(':')[0], 10);
-          }
-          return hr === h && (e.prediction && e.prediction !== 'Normal');
-        }
-        return false;
+        const hr = parseHour(e.time);
+        return !isNaN(hr) && hr === h && (e.prediction && e.prediction !== 'Normal');
       }).length;
 
       trendValues.push(count);
